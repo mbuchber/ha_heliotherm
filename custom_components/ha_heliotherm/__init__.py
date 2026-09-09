@@ -124,7 +124,7 @@ class HaHeliothermModbusHub:
         if not self._sensors:
             return
 
-        update_result = self.read_modbus_registers()
+        update_result = await self._hass.async_add_executor_job(self.read_modbus_registers)
 
         if update_result:
             for update_callback in self._sensors:

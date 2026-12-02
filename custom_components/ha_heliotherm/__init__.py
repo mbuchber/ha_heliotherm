@@ -450,8 +450,8 @@ class HaHeliothermModbusHub:
         wmz_gesamt = decoder[6]
         self.data["wmz_gesamt"] = wmz_gesamt
 
-        //wmz_leistung = decoder[7] * 0.1
-        // Suggested fix from arturfritz: the counter block is decoded as DATATYPE.UINT32, and wmz_leistung was taken from it without sign handling
+        # wmz_leistung = decoder[7] * 0.1
+        # Suggested fix from arturfritz: the counter block is decoded as DATATYPE.UINT32, and wmz_leistung was taken from it without sign handling
         wmz_leistung = round(self.getsignednumber(decoder[7], 32) * 0.1, 1)
         self.data["wmz_leistung"] = wmz_leistung
 
